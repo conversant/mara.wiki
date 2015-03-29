@@ -13,3 +13,10 @@ public class MaraWordCount {
 
 I've omitted the mapper and reducer code, making this example artificially compact. However the lines above, when executed within Mara's `RunJob` container, constitute a complete production-ready job. By default the job expects the required arguments `--input` and `--output`.
 
+## Executing `RunJob`
+
+Driver Info Banner
+
+Help message
+
+
