@@ -1,6 +1,4 @@
-## The canonical "Word Count" using annotations
-
-### Basic Driver Setup
+## Basic Driver Setup
 The basic driver class becomes very simple with minimal boilerplate.
 ```java
 @Driver
