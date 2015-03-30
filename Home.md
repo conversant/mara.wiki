@@ -1,2 +1,2 @@
 Introduction
-- [Mara WordCount](#introduction-wordcount-using-mara-annotations)
+- [Mara WordCount](https://github.com/conversant/mara/wiki/Introduction:-WordCount-using-Mara-Annotations)
