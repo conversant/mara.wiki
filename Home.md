@@ -1,2 +1,2 @@
 Introduction
-- [Mara WordCount](Introduction:-WordCount-using-Mara-Annotations)
+- [Mara WordCount](#introduction-wordcount-using-mara-annotations)
