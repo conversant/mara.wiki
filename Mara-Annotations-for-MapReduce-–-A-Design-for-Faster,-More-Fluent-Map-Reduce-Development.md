@@ -52,12 +52,19 @@ public class WordCount {
 }
 ```
 
-
+The rewritten driver is shown below. In addition to requiring fewer lines of code, we also gain the benefit of a fully ‘production ready’ job including support for Hadoop configuration properties and overrides, friendly ‘help’ text, required argument checking, and useful debugging features such as the ability to dump the configuration options or perform a 'dry run.'
 
 ```java
+@Driver("annotated-wordcount")
+public class AnnotatedWordCount {
 
+	@JobInfo(value="Annotated Word Count")
+	@MapperInfo(WordCountMapper.class)
+	@CombinerInfo(WordCountReducer.class)
+	@ReducerInfo(WordCountReducer.class)
+	private Job job;
+}
 ```
 
-The rewritten driver is shown below. In addition to requiring fewer lines of code, we also gain the benefit of a fully ‘production ready’ job including support for Hadoop configuration properties and overrides, friendly ‘help’ text, required argument checking, and useful debugging features such as the ability to dump the configuration options or perform a ‘dry run.’
 
 - [Mara WordCount](https://github.com/conversant/mara/wiki/Introduction:-WordCount-using-Mara-Annotations)
