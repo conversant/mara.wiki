@@ -66,26 +66,33 @@ public class AnnotatedWordCount {
 }
 ```
 
-## @DriverInit, @JobInit, and @DriverCleanup Lifecycle Annotations ##
+## Lifecycle Annotations: @Validate, @DriverInit, @JobInit, and @DriverCleanup ##
 
 As shown, `@Driver` is used to mark up your driver class and optionally provide a friendly name or id for the container, a description, and a version. Special lifecycle annotations may then be applied to methods in the driver class to be called by the container at the appropriate time.
 
 | annotation | target | Comments |
-| @DriverInit | METHOD | Called following context creation and immediately before Job creation and initialization. |
-@JobInit	METHOD	Called immediately after job initialization
-@DriverCleanup	METHOD	Called after the job is complete before the driver exits.
-Figure 4 driver lifecycle method annotations
-The @DriverContext
-In the prior example, there was no explicit context bean. However, under the covers the framework created a default context used to establish, parse, and encapsulate the command line options. In many cases this default context, with input, output, and archive options, will be sufficient. When you require additional, or different, command line options you can provide your own custom context. To provide a context, create a bean with the properties required and mark up the driver field containing this context with the @DriverContext annotation. Any properties on the context bean annotated with the @Option annotation will be initialized by the framework as a command line option. The container will populate these properties with the values provided on the command line. 
-@Option properties (all optional):
-•	name
-•	shortName
-•	description
-•	argName
-•	argCount
-•	required
-•	defaultValue
-If you’ve used Apache commons-cli these should look familiar as the framework leverages the library to configure and parse command line options. You may of course create a new context bean from scratch. If you merely wish to add options to the default, the class DriverContextBase may be extended instead 
+| ---------- |:------:| -------- |
+| @Validate | METHOD | Called following context creation and immediately before Job creation and initialization. The distinction between `@Validate` and `@DriverInit` is purely semantic. |
+| @DriverInit | METHOD | Called just after @Validate method(s) |
+| @JobInit | METHOD | Called immediately after job initialization |
+| @DriverCleanup | METHOD | Called after the job is complete before the driver exits. |
 
+## The @DriverContext ##
+In the prior example, there was no explicit context bean. However, under the covers the framework created a default context used to establish, parse, and encapsulate the command line options. In many cases this default context, with `input`, `output`, and `archive` options, will be sufficient. 
+
+When you require additional, or different, command line options you can provide your own *custom context*. To provide a context, create a bean (POJO) with the properties required and mark up the driver field containing this context with the `@DriverContext` annotation. Any properties on the context bean annotated with the `@Option` annotation will be initialized by the framework as a command line option. The container will populate these properties with the values provided on the command line.
+
+### @Option properties (all optional): ###
+| element | description | default |
+|:-------:| ----------- | ------- |
+| name | the 'long name' for this argument (i.e. `--theName`). | the bean property name |
+| shortName | the single-character option (i.e. `-n`) | *null* |
+| description | textual description used in help message | *null* |
+| argName | friendly name for the argument used in help message | *null* |
+| argCount | number of arguments to allow | 1 | 
+| required | Specifies if this argument MUST be provided. If not, the *help* text will print and the driver terminates. | `false` |
+| defaultValue | A default value for this property | the value of the bean property assigned at initialization |
+
+If you’ve used Apache [commons-cli](http://commons.apache.org/proper/commons-cli/) these should look familiar as the framework leverages that library to configure and parse command line options. You may of course create a new context bean from scratch. If you merely wish to add options to the default, the class `com.conversantmedia.mapreduce.tool.DriverContextBase` may be extended instead, giving your driver code direct access to the default options.
 
 - [Mara WordCount](https://github.com/conversant/mara/wiki/Introduction:-WordCount-using-Mara-Annotations)
