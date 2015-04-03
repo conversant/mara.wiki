@@ -150,14 +150,15 @@ Mara eliminates these complexities and removes the need to separately write boot
 ## The RunJob Container ##
 
 
+
 ## Additional Features ##
 
-Reflection to detect output key/value types on mappers and reducers.
-Runtime parameter value support using OGNL expressions 
-@NamedOutput annotation on Mapper/Reducer classes for bootstrapping MultipleOutputs. 
-MultipleInputs configuration support
-@TableInput annotation for basic HBase table scans. Presently supports creating default Scan or providing bean property for runtime creation of custom Scan bean.
-@TableOutput configures for outputting to HBase.
+ - Reflection to detect output key/value types on mappers and reducers.
+ - Runtime parameter value support using OGNL expressions 
+ - @NamedOutput annotation on Mapper/Reducer classes for bootstrapping MultipleOutputs. 
+ - MultipleInputs and MultipleTableInput support
+ - `@TableInput` annotation for basic HBase table scans. Presently supports creating default Scan or providing bean property for runtime creation of custom Scan bean.
+ - `@TableOutput` configures for outputting to HBase.
 
 ## The Implementation ##
 
