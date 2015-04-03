@@ -115,5 +115,45 @@ Driver or context properties you wish to make available in your Hadoop framework
 
 To access the object in your Hadoop component – currently mappers and reducers are supported – annotate the class with either the Spring @Service stereotype annotation or the appropriate framework-specific `@MapperService`, `@CombinerService`, or `@ReducerService` annotations. Then annotate the member you wish to inject with the `@Resource` annotation. Basic type conversion will work as expected – for example Strings from the context will be converted to primitive values if they may be parsed into the target type. Legal casts will function as expected. Use the optional ‘name’ parameter if you wish the distributed name to differ from the target resource bean property.
 
+### Using @Distribute and @Resource ###
+
+In your driver:
+```java
+// Can apply at FIELD or METHOD level
+@Distribute
+public Set<String> getBlacklist() throws IOException {
+	Set<String> blacklist = null;
+	if (StringUtils.isNotBlank(context.blacklist)) {
+		blacklist = new HashSet<String>();
+		…<populate set>…
+	}
+	return blacklist;
+}
+```
+
+In your mapreduce component:
+```java
+@Resource(name="blacklist")
+private Set<String> blacklistedWords;
+```
+
+Unit Testing
+I’m a big fan of “test driven development” and for MapReduce that means using the excellent MRUnit project. Although MRUnit makes unit testing MapReduce feasible, there are still numerous headaches with writing and maintaining tests. First, the driver class isn’t exercised in standard MRUnit. This leaves no coverage for your base configuration which can result in problems that are only exposed upon deployment to a full Hadoop environment. Additionally, because you must essentially translate the driver configuration into MRUnit, when revising code changes to the driver must be duplicated in the unit tests. This can become rather tedious at times. Furthermore effective testing of certain jobs – such as those employing Avro or MultipleOutputs – require the use of mocks to work properly. Although I’m a huge fan of mocks (especially with Mockito), there is much boilerplate that goes into the setup of your test cases. Also, for testing with MultipleOutputs we typically need to create a method in our Mappers or reducers for directly injecting the mock version. Not a huge problem, but it’s always awkward to add code to a production class solely for the purpose of unit testing. 
+Annotated MapReduce eliminates these complexities and removes the need to separately write bootstrap code for annotated drivers in the majority of cases. 
+
+The RunJob Container
+Additional Features
+•	Reflection to detect output key/value types on mappers and reducers.
+•	Runtime parameter value support using OGNL expressions 
+•	@NamedOutput annotation on Mapper/Reducer classes for bootstrapping MultipleOutputs. 
+•	MultipleInputs configuration support
+•	@TableInput annotation for basic HBase table scans. Presently supports creating default Scan or providing bean property for runtime creation of custom Scan bean.
+•	@TableOutput configures for outputting to HBase.
+
+The Implementation
+I’d already developed an in-house Java MapReduce framework to standardize and simplify the creation of production-ready jobs. This framework consisted of a couple core classes to extend: a BaseTool class to act as a driver, and a ToolContext. The BaseTool is meant to act as the base class for the implementer’s driver. It provides basic scaffolding and extension points including a place to initialize the Hadoop Job. BaseTool is an abstract class implementing org.apache.hadoop.util.Tool, meant to be kicked off with the Hadoop ToolRunner. This provides built-in support for the GenericOptionParser to parse standard Hadoop CLI options before passing along to the subclass. A ToolContext class serves dual duty. It configures the command-line options and maintains and encapsulates state for the driver. The base context includes typical options for input and output paths as well as providing convenience options for dumping the configuration or performing a “dry run” that initializes the job without submitting it to the engine.
+
+Future Directions
+
 
 - [Mara WordCount](https://github.com/conversant/mara/wiki/Introduction:-WordCount-using-Mara-Annotations)
