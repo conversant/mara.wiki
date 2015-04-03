@@ -1,4 +1,5 @@
-# What is Mara? #
+# Mara Annotations for MapReduce – A Design for Faster, More Fluent Map Reduce Development #
+
 Mara is a _design_ and _implementation_ for developing Hadoop MapReduce jobs in Java. Mara grew out of the need to simplify and standardize the process in use at Conversant.
 
 ## Design Goals ##
