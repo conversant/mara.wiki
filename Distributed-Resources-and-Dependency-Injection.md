@@ -31,3 +31,4 @@ In your mapreduce component:
 @Resource(name="blacklist")
 private Set<String> blacklistedWords;
 ```
+## Unit Testing with Resource Distribution ##
