@@ -22,6 +22,9 @@ These calls may be replaced using the annotations below:
 | @FileOutput | FIELD | Used for setting output path and format. Default output path is ${context.output} |
 | @KeyValue | FIELD | Specifies key/value pairs for inputs and outputs. |
 
+- [Driver Lifecycle Annotations](driver-lifecycle-annotations)
+
+
 ## Example: WordCount ##
 Let's dive right into an example. The canonical WordCount is demonstrated below in 'traditional' MapReduce and re-implemented with Mara.
 
