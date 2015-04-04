@@ -26,7 +26,7 @@ These calls may be replaced using the annotations below:
  - [Driver Lifecycle Annotations](driver-lifecycle-annotations)
  - [Job Configuration](job-configuration-annotations)
  - [Distributed Dependency Injection](distributed-resources-and-dependency-injection)
- - [Multiple Inputs and Outputs](multiple-inputs-and-outputs]
+ - [Multiple Inputs and Outputs](multiple-inputs-and-outputs)
  - [HBase-related Annotations](hbase-related-annotations)
  - [Avro-related Annotations](avro-related-annotations)
 
