@@ -9,7 +9,8 @@ The primary design goal is simple: eliminate as much of the boilerplate configur
 ## Replacing the Boilerplate ##
 The majority of the annotations are replacements for the various job configuration methods used by nearly all MapReduce jobs to specify the various components, inputs, outputs, etc. The canonical “WordCount” job includes several method calls on the job to configure the inputs, outputs, and various framework components. We also call static methods on the FileInputFormat and FileOutputFormat classes for configuring out input and output paths 
 
-These calls may be replaced using the annotations below:
+These calls may be replaced using the sample of available [job configuration](job-configuration-annotations)
+below:
 
 | Annotation | target | comments |
 | ---------- |:------:| -------- |
