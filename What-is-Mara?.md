@@ -66,6 +66,9 @@ public class AnnotatedWordCount {
 	private Job job;
 }
 ```
+
+[More examples...](https://github.com/conversant/mara/wiki/Mara-Examples)
+
 ## Unit Testing ##
 Mara supports unit testing and TDD for MapReduce through the Apache [MRUnit](http://mrunit.apache.org/) project. Although MRUnit makes unit testing MapReduce feasible, there are still numerous headaches with writing and maintaining these tests. First, the driver class isn’t exercised in standard MRUnit. This often means _copying_ code and manually porting to the MRUnit equivalent. It also leaves no coverage for your base configuration which can result in problems that are only exposed upon deployment to a full Hadoop environment. 
 
