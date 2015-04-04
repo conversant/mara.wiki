@@ -21,7 +21,6 @@ below:
 | @ReducerInfo | FIELD | The Job’s reducer |
 | @FileInput | FIELD | Used for setting input path and format. Default input path is ${context.input} |
 | @FileOutput | FIELD | Used for setting output path and format. Default output path is ${context.output} |
-| @KeyValue | FIELD | Specifies key/value pairs for inputs and outputs. |
 
 **More on annotations...**
  - [Driver Lifecycle Annotations](driver-lifecycle-annotations)
