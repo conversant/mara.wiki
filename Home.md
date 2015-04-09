@@ -8,8 +8,12 @@
  - [Example: Word Count](#example-word-count)
  - [Unit Testing](#unit-testing)
  - [Additional Features](#additional-features)
+- [Quickstart](Quickstart%3A-WordCount-using-Mara-Annotations)
 - Annotations
  - [Driver Lifecycle Annotations](Driver-Lifecycle-Annotations)
+ - [Extending the Default Driver Context](Extending-the-Default-Driver-Context)
+ - [Distributed Resources and Dependency Injection](Distributed-Resources-and-Dependency-Injection)
+- [Examples](Mara-Examples)
 
 ## What is Mara? ##
 Mara is a _design_ and _implementation_ for developing Hadoop MapReduce jobs in Java. Mara grew out of the need to simplify and standardize the process in use at Conversant.
