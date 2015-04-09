@@ -3,6 +3,7 @@
 ## Contents ##
 
 - What is Mara?
+ - [Key Features](#key-features)
  - [Design Goals](#design-goals)
  - [Replacing the Boilerplate](#replacing-the-boilerplate)
  - [Example: Word Count](#example-word-count)
@@ -18,9 +19,43 @@
 - [Examples](Mara-Examples)
 - [Roadmap](Roadmap)
 
-
 ## What is Mara? ##
 Mara is a _design_ and _implementation_ for developing Hadoop MapReduce jobs in Java. Mara grew out of the need to simplify and standardize the process in use at Conversant.
+
+## Key Features
+###### > *Simplified configuration of Jobs*
+Mara's primary goal was to remove much of the boilerplate involved in configuring a MapReduce job, while
+retaining the core concepts and framework components. It eliminates the long chains of `job.setX...` typical of standard Hadoop/Java MapReduce and 
+replaces them with a combination of explicit Java annotations, reflection, and convention over configuration.
+
+###### > *Automatic detection and configuration of key-value types*.
+Another annoyance of configuring MapReduce is the need to explicitly tell Hadoop about your key/value 
+inputs and outputs...and keep these in-sync with the type parameters applied to the component classes and unit tests. In the majority of cases, mara will detect
+and configure these for you automatically - including map-only jobs. If you change your types in your component class, 
+
+Although the framework provides annotations for specifying key-value pairs input/output from each stage of a job (via the `@KeyValue` annotation), in the majority of cases manual
+configuration isn't necessary. The container will use the generic type parameters applied to your component classes to configure the key-value pairs appropriately.
+
+###### > *Easily share resources among components*
+The distributed cache is a very useful mechanism for MapReduce. However it's also rather tedious to use and requires appropriate resource management. Mara introduces the `@Distribute` and `@Resource` tags for 
+'sending' a serializable object or primitive to the mapreduce component where it's needed without developer concern for the mechanics. This useful *abstraction* also makes it easy to write unit tests, replacing the
+distribution mechanism to one appropriate for a test environment. 
+
+###### > *Easily test annotated jobs using MRUnit*. 
+The `mara-test` package includes base test cases that leverage your annotated driver. This makes it possible to test your driver along with your job while making it far eesier to keep your unit
+test cases 'in-sync' with changes to the job. Furthermore, as mentioned, the `@Distribute` and `@Resource` abstractions are supported so you can exercise resource distribution without requiring 
+the test be run on a Hadoop client with a functioning distributed cache. 
+
+###### > *Command-line container for driver execution*
+The default `com.conversantmedia.mapreduce.tool.RunJob` container that ships with Conversant Mara bootstraps annotated driver classes and provides information on the available 
+drivers including id, version, description, and implementation class.
+
+###### > *Command-line argument configuration and type conversion*
+Mara provides the `@Option` tag to configure command-line options, validate required arguments, and provide a default help message specific to your driver. Automatic type conversion eliminates the need to
+manually convert string values into the types required by the job.
+
+###### > *Support for HBase, Avro, and multiple inputs/outputs*
+In addition to the above, Mara already includes support for Avro inputs and output, multiple inputs and outputs, and HBase tables. And adding new tags is as easy as implementing a simple handler interface. 
 
 ## Design Goals ##
 The primary design goal is simple: eliminate as much of the boilerplate configuration method calls as possible, and replace them with a combination of explicit annotations and logical defaults. We should do as much by convention or through reflection as possible to keep things uncluttered and clear. Secondary goals include lessening or eliminating the need to explicitly subclass framework components, and removal of the main method in drivers through the use of a standard container. It would be useful to `cache mechanism, if possible leveraging it to pass objects into MapReduce components.
