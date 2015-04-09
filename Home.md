@@ -1,5 +1,15 @@
 # Mara Annotations for MapReduce – A Design for Faster, Cleaner MapReduce Development #
 
+## Contents ##
+
+- What is Mara?
+ - [Design Goals](#design-goals)
+ - [Replacing the Boilerplate](#replacing-the-boilerplate)
+ - [Example: Word Count](#example-word-count)
+ - [Unit Testing](#unit-testing)
+ - [Additional Features](#additional-features)
+
+
 ## What is Mara? ##
 Mara is a _design_ and _implementation_ for developing Hadoop MapReduce jobs in Java. Mara grew out of the need to simplify and standardize the process in use at Conversant.
 
