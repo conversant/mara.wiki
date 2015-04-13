@@ -6,7 +6,7 @@
  - [Key Features](#key-features)
  - [Design Goals](#design-goals)
  - [Replacing the Boilerplate](#replacing-the-boilerplate)
- - [Example: Word Count](#example-word-count)
+ - [Example: Word Count](#example:-word-count)
  - [Unit Testing](#unit-testing)
  - [Additional Features](#additional-features)
 - [Quickstart](Quickstart%3A-WordCount-using-Mara-Annotations)
