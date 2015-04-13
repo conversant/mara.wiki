@@ -1,6 +1,6 @@
 # Mara Annotations for MapReduce – A Design for Faster MapReduce Development #
 
-## Contents ##
+## Contents
 
 - What is Mara?
  - [Key Features](#key-features)
