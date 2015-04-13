@@ -1,4 +1,18 @@
-#### `@Driver`
+The primary focus of Mara is on simplifying job configuration. Therefore the majority of the annotations pertain to specifying and configuring the various job components.
+
+- [Job Configuration](#job-configuration)
+  - [@Driver](#driver)
+  - [@JobInfo](#jobinfo)
+  - [@MapperInfo](#mapperinfo)
+  - [@ReducerInfo](#reducerinfo)
+  - [@CombinerInfo](#combinerinfo)
+  - [@Sorter](#sorter)
+  - [@Grouping](#grouping)
+  - [@Partitioner](#partitioner)
+
+## Job Configuration ##
+
+## `@Driver` ##
 Applied at the *class level* to the driver class, this annotation is used by the container to identify available drivers and output helpful information if description, version, etc. are set.
 Additionally you can use this annotation to apply one or more listeners to the driver. If you don't specify an id, the container should generate one for you based on the class name. The convention
 is to convert all letters to lower case and split on embedded capitals, inserting a hyphen between at the word splits. It will also trim the words 'Driver' or 'Tool' from the end of the class name.
