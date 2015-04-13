@@ -1,4 +1,4 @@
-# Mara Annotations for MapReduce – A Design for Faster, Cleaner MapReduce Development #
+# Mara Annotations for MapReduce – A Design for Faster MapReduce Development #
 
 ## Contents ##
 
