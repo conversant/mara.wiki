@@ -24,18 +24,18 @@ The primary focus of Mara is on simplifying job configuration. Therefore the maj
 
 ## Job Configuration ##
 
-## `@Driver` ##
+### `@Driver` ###
 Applied at the *class level* to the driver class, this annotation is used by the container to identify available drivers and output helpful information if description, version, etc. are set.
 Additionally you can use this annotation to apply one or more listeners to the driver. If you don't specify an id, the container should generate one for you based on the class name. The convention
 is to convert all letters to lower case and split on embedded capitals, inserting a hyphen between at the word splits. It will also trim the words 'Driver' or 'Tool' from the end of the class name.
 
-##### Example Usage:
+#### Example Usage: ####
 ```java
 @Driver("annotated-wordcount-v1")
 public class AnnotatedWordCount { ... }
 ```
 
-##### Elements:
+#### Elements: ####
 | element | type | default value | description | required? |
 | ------- | :--: | :-----: | ----------- | :-------: |
 | value | string | *derived from driver class name* | id (unique to job jar) used by container to identify and execute this driver | N |
@@ -44,11 +44,11 @@ public class AnnotatedWordCount { ... }
 | listener | Class or array of classes implementing `ToolListener` | *null* | For handling driver lifecycle events | N | 
 | context | Class | *null* | Sets the context for the job. Not typically used. | N |
 
-#### `@DriverContext`
+### `@DriverContext` ###
 Field-level annotation marking which Java class (simple POJO) to use as our context.
 The context specifies and models command-line argument values.
 
-##### Example Usage:
+#### Example Usage: ####
 ```java
 //Specify the context to use throughout the job
 @DriverContext
