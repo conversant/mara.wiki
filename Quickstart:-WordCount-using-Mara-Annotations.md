@@ -1,3 +1,15 @@
+## Installation 
+### Maven dependency 
+
+```xml
+<dependency>
+	<groupId>com.conversantmedia</groupId>
+	<artifactId>mara-core</artifactId>
+	<type>jar</type>
+	<version>0.9</version>
+</dependency>
+```
+
 ## Basic Driver Setup
 The basic driver class becomes very simple with minimal boilerplate.
 ```java
