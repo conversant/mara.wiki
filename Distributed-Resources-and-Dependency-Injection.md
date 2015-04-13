@@ -14,6 +14,10 @@ To access the object in your Hadoop component – currently mappers and reducers
 
 In your driver:
 ```java
+// Simple FIELD-level annotation of a property
+@Distribute
+private String myProperty
+
 // Can apply at FIELD or METHOD level
 @Distribute
 public Set<String> getBlacklist() throws IOException {
@@ -24,10 +28,6 @@ public Set<String> getBlacklist() throws IOException {
 	}
 	return blacklist;
 }
-
-// Simple property
-@Distribute
-private String myProperty
 
 // May also be applied to context-level elements
 private static class MyContext extends DriverContextBase {
