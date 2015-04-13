@@ -1,6 +1,4 @@
-Mapreduce offers two standard ways of passing information into your framework components. The simplest is through the Job Configuration instance. Though simple to use it is limited to primitive values and strings. Production-ready applications may want to employ constants and perhaps static methods for setting and retrieving these values. The Hadoop framework also provides a filesystem-based “distributed cache” that developers may leverage to deliver resources to tasktracker nodes at runtime. 
-
-Though useful, it’s arguably less than intuitive and by default is limited to files. So if, for example, you need a complex object in your mappers that is dynamically specified at runtime, say marshaled from XML, you would likely place the XML file on the distributed cache and in each mapper instance pick it up from the local file system and unmarshal it. The framework presented here greatly simplifies the distribution of these types of resources, hiding the complexities of the distributed cache behind the annotations: `@Distribute` and `@Resource`.
+Mara greatly simplifies the distribution of resources, hiding the complexities of the distributed cache behind the annotations: `@Distribute` and `@Resource`. This pair of annotations is used to distribute values from the Tool class to mapreduce components. Both static and dynamically-built objects and values may be passed into your component classes.
 
 ### @Distribute ###
 
