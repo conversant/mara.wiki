@@ -9,6 +9,18 @@ The primary focus of Mara is on simplifying job configuration. Therefore the maj
   - [@Sorter](#sorter)
   - [@Grouping](#grouping)
   - [@Partitioner](#partitioner)
+- [Input/Output](#input-output)
+  - [@FileInput](#fileinput)
+  - [@FileOutput](#fileoutput)
+  - [@MultiInput](#multiinput)
+    - [@Input](#input)
+  - [@NamedOutput](#namedoutput)
+  - HBase
+     - [@TableInput](#tableinput)
+     - [@TableOutput](#tableoutput)
+     - [@MultiTableInput](#multitableinput)
+  - Avro
+     - [@AvroNamedOutput](#avronamedoutput)
 
 ## Job Configuration ##
 
