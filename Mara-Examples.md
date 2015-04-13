@@ -9,7 +9,7 @@ driver id              | description
  `avro-input-output-example` | Shows how to run jobs with Avro format inputs/outputs
  `avro-multiple-output-example` | Multiple outputs using Avro
 
-These may be run using the default `RunJob` command-line container:
+These may be run using the default [RunJob](The-RunJob-Container) command-line container:
 
 ``` bash
 hadoop jar mapreduce-examples-job.jar com.conversantmedia.mapreduce.tool.RunJob driver-id [options]
