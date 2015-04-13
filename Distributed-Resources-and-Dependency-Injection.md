@@ -24,6 +24,17 @@ public Set<String> getBlacklist() throws IOException {
 	}
 	return blacklist;
 }
+
+// Simple property
+@Distribute
+private String myProperty
+
+// May also be applied to context-level elements
+private static class MyContext extends DriverContextBase {
+   @Distribute
+   @Option(required=true, argName="string-value", description="A distributed cli option")
+   private String myCliOption;
+}
 ```
 
 In your mapreduce component:
@@ -31,4 +42,6 @@ In your mapreduce component:
 @Resource(name="blacklist")
 private Set<String> blacklistedWords;
 ```
+
+
 ## Unit Testing with Resource Distribution ##
