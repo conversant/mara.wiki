@@ -78,8 +78,8 @@ below:
 | @FileOutput | FIELD | Used for setting output path and format. Default output path is ${context.output} |
 
 **More on annotations...**
+ - [Driver and Job Configuration](Driver-and-Job-Configuration)
  - [Driver Lifecycle Annotations](driver-lifecycle-annotations)
- - [Job Configuration](job-configuration-annotations)
  - [Distributed Dependency Injection](distributed-resources-and-dependency-injection)
  - [Multiple Inputs and Outputs](multiple-inputs-and-outputs)
  - [HBase-related Annotations](hbase-related-annotations)
