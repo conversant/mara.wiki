@@ -43,4 +43,4 @@ private Set<String> blacklistedWords;
 
 ## Unit Testing with Resource Distribution ##
 
-Mara supports these annotations within unit tests as well - something difficult to replicate when using the distributed cache mechanism. See [Unit Testing with Dependency Injection](Unit-Testing#dependency-inject) for details and examples.
+Mara supports these annotations within unit tests as well - something difficult to replicate when using the distributed cache mechanism. See [Unit Testing with Dependency Injection](Unit-Testing#dependency-injection) for details and examples.
