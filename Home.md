@@ -11,6 +11,7 @@
  - [Additional Features](#additional-features)
 - [Quickstart](Quickstart%3A-WordCount-using-Mara-Annotations)
 - Annotations
+ - [Job and Driver Configuration](Job-and-Driver-Configuration)
  - [Driver Lifecycle Annotations](Driver-Lifecycle-Annotations)
  - [Extending the Default Driver Context](Extending-the-Default-Driver-Context)
  - [Distributed Resources and Dependency Injection](Distributed-Resources-and-Dependency-Injection)
