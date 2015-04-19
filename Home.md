@@ -88,7 +88,7 @@ below:
 ## Example: WordCount ##
 Let's dive right into an example. The canonical WordCount is demonstrated below in 'traditional' MapReduce and re-implemented with Mara.
 
-Here's the standard implementation:
+#### Here's the standard implementation:
 ```java
 public class WordCount {
 	public static void main(String[] args) {
@@ -117,6 +117,7 @@ public class WordCount {
 }
 ```
 
+#### Rewritten in Mara
 The rewritten driver is shown below. In addition to requiring fewer lines of code, we also gain the benefit of a fully ‘production ready’ job including support for Hadoop configuration properties and overrides, friendly ‘help’ text, required argument checking, and useful debugging features such as the ability to dump the configuration options or perform a 'dry run.'
 
 ```java
