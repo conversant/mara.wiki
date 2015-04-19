@@ -21,7 +21,10 @@
 - [Roadmap](Roadmap)
 
 ## What is Mara? ##
-Mara is a _design_ and _implementation_ for developing Hadoop MapReduce jobs in Java. Mara grew out of the need to simplify and standardize the process in use at Conversant.
+Mara is a _design_ and _implementation_ for developing Hadoop MapReduce jobs in Java. Mara grew out of the need to simplify and standardize the process in use at Conversant. 
+
+### What Mara is not 
+It is *not an abstraction* of MapReduce. Mara uses all of the standard low-level mapreduce components. It doesn't attempt to isolate or hide the developer from mapreduce or modify the paradigm. It's aim is to make developing Java-based mapreduce simpler and less tedious without abstracting away the power or requiring you to think a different way. 
 
 ## Key Features
 ###### > *Simplified configuration of Jobs*
