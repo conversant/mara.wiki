@@ -1,3 +1,5 @@
+<img src="https://cloud.githubusercontent.com/assets/3874504/7446254/4280ae1e-f198-11e4-8b9d-6251eefd2f23.png" height="200" />
+
 # Mara Annotations for MapReduce – A Design for Faster MapReduce Development #
 
 ## Contents
